@@ -61,9 +61,7 @@ public class BlissBannerPreferenceController extends BasePreferenceController {
 
         // Set Dynamic Text
         if (bannerTitle != null) {
-            String[] abis = Build.SUPPORTED_ABIS;
-            String primaryAbi = abis != null && abis.length > 0 ? abis[0] : "";
-            String osName = primaryAbi.contains("arm") ? "BlissRoms" : "BlissOS";
+            String osName = SystemProperties.get("ro.bliss.project", "BlissRoms");
             String blissVersion = SystemProperties.get("ro.bliss.version", "");
             
             String displayText = osName;
